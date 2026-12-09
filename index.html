@@ -17,7 +17,20 @@ details summary{cursor:pointer;list-style:none}
 details summary::-webkit-details-marker{display:none}
 .mc-num{font-variant-numeric:tabular-nums}
 .mc-step h3,.mc-step p{transition:color .3s ease}
+details{padding:0 !important}details summary{padding:20px 0;min-height:24px}details p{margin:0 0 20px !important}
+@media (max-width: 640px){
+.mc-navlink{display:none !important}.mc-hdr-order{display:none !important}
+.mc-hero{flex-direction:column !important;align-items:stretch !important;gap:20px !important;padding:28px 0 32px}
+.mc-herotext{display:contents !important}
+.mc-h1{order:1;font-size:40px !important}
+.mc-stage{order:2;flex:none !important;height:400px !important;margin:0 -24px}
+.mc-lead{order:3;font-size:17px !important}
+.mc-cta{order:4;flex-wrap:nowrap !important}.mc-cta>*{flex:1 1 0;justify-content:center;padding:0 12px !important;white-space:nowrap}
+.mc-size{order:5;padding-top:0 !important}.mc-size>div{align-self:stretch !important}.mc-size button{flex:1 1 0}
+.mc-sec{padding-bottom:64px !important}#imkoniyatlar{padding-top:64px !important}
+}
 @media (max-width: 900px){.mc-call{display:none !important}.mc-sticky{position:relative !important;top:0 !important;height:420px !important}.mc-stepbox{min-height:0 !important;padding:24px 0 !important}}
+@media (max-width: 640px){.mc-sticky{position:sticky !important;top:0 !important;height:300px !important;z-index:2;border-radius:0 0 20px 20px !important;margin:0 -24px}.mc-stepbox{min-height:46vh !important;padding:28px 0 !important}}
 </style>
 </head>
 <body>
@@ -29,30 +42,30 @@ details summary::-webkit-details-marker{display:none}
 <div style="max-width: 1280px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 20px">
 <span style="width: 8px; height: 8px; border-radius: 50%; background: {{accent}}"></span>musr chelak</a>
-<nav aria-label="Asosiy" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
-<a href="#imkoniyatlar" style="text-decoration: none; color: #A3A39A">{{t.nav1}}</a>
-<a href="#qanday" style="text-decoration: none; color: #A3A39A">{{t.nav2}}</a>
-<a href="#modellar" style="text-decoration: none; color: #A3A39A">{{t.nav3}}</a>
-<a href="#savollar" style="text-decoration: none; color: #A3A39A">{{t.nav4}}</a>
+<nav class="mc-nav" aria-label="Asosiy" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<a class="mc-navlink" href="#imkoniyatlar" style="text-decoration: none; color: #A3A39A">{{t.nav1}}</a>
+<a class="mc-navlink" href="#qanday" style="text-decoration: none; color: #A3A39A">{{t.nav2}}</a>
+<a class="mc-navlink" href="#modellar" style="text-decoration: none; color: #A3A39A">{{t.nav3}}</a>
+<a class="mc-navlink" href="#savollar" style="text-decoration: none; color: #A3A39A">{{t.nav4}}</a>
 <div role="group" aria-label="Til" style="display: flex; border: 1px solid rgba(237,237,232,0.16); border-radius: 10px; padding: 2px">
 <button type="button" onClick="{{ setUz }}" aria-pressed="{{uzPressed}}" style="font: inherit; font-size: 13px; min-width: 40px; min-height: 36px; border: 0; border-radius: 8px; cursor: pointer; background: {{uz.bg}}; color: {{uz.fg}}">O‘z</button>
 <button type="button" onClick="{{ setRu }}" aria-pressed="{{ruPressed}}" style="font: inherit; font-size: 13px; min-width: 40px; min-height: 36px; border: 0; border-radius: 8px; cursor: pointer; background: {{ru.bg}}; color: {{ru.fg}}">Ру</button>
 </div>
-<a href="#buyurtma" style="text-decoration: none; background: #EDEDE8; color: #0B0C0A; padding: 0 16px; border-radius: 10px; font-weight: 500; min-height: 40px; box-sizing: border-box; display: inline-flex; align-items: center">{{t.order}}</a>
+<a class="mc-hdr-order" href="#buyurtma" style="text-decoration: none; background: #EDEDE8; color: #0B0C0A; padding: 0 16px; border-radius: 10px; font-weight: 500; min-height: 40px; box-sizing: border-box; display: inline-flex; align-items: center">{{t.order}}</a>
 </nav>
 </div>
 </header>
 
 <section id="top" style="max-width: 1280px; margin: 0 auto; padding: 0 24px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 48px 0">
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(44px, 5.6vw, 76px); line-height: 1; letter-spacing: -0.03em; overflow-wrap: break-word">{{t.h1}}</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #A3A39A; max-width: 420px">{{t.lead}}</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div class="mc-hero" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<div class="mc-herotext" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 48px 0">
+<h1 class="mc-h1" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(44px, 5.6vw, 76px); line-height: 1; letter-spacing: -0.03em; overflow-wrap: break-word">{{t.h1}}</h1>
+<p class="mc-lead" style="margin: 0; font-size: 18px; line-height: 1.6; color: #A3A39A; max-width: 420px">{{t.lead}}</p>
+<div class="mc-cta" style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="#modellar" style="text-decoration: none; background: {{accent}}; color: #0B0C0A; padding: 0 24px; border-radius: 12px; font-weight: 500; font-size: 16px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">{{t.order}}</a>
 <button type="button" onClick="{{ toggleLid }}" style="font: inherit; font-weight: 500; font-size: 16px; background: transparent; color: #EDEDE8; border: 1px solid rgba(237,237,232,0.16); padding: 0 24px; border-radius: 12px; min-height: 52px; cursor: pointer">{{lidLabel}}</button>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 8px">
+<div class="mc-size" style="display: flex; flex-direction: column; gap: 8px; padding-top: 8px">
 <span style="font-size: 13px; color: #8A8B82">{{t.size}}</span>
 <div role="group" aria-label="{{t.size}}" style="display: flex; flex-wrap: wrap; align-self: flex-start; border: 1px solid rgba(237,237,232,0.16); border-radius: 12px; padding: 2px">
 <sc-for list="{{ sizes }}" as="item" hint-placeholder-count="3">
@@ -61,7 +74,7 @@ details summary::-webkit-details-marker{display:none}
 </div>
 </div>
 </div>
-<div style="flex: 1.5 1 520px; min-width: 0; height: clamp(460px, 52vw, 680px); position: relative">
+<div class="mc-stage" style="flex: 1.5 1 520px; min-width: 0; height: clamp(460px, 52vw, 680px); position: relative">
 <sc-if value="{{ noGL }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center">
 <svg width="220" height="320" viewBox="0 0 220 320" role="img" aria-label="Musr chelak"><rect x="30" y="70" width="160" height="240" rx="22" fill="{{binHex}}"></rect><rect x="26" y="58" width="168" height="16" rx="4" fill="#C9CCD0"></rect><rect x="24" y="22" width="172" height="40" rx="14" fill="#141516"></rect><rect x="88" y="34" width="44" height="12" rx="6" fill="#050505"></rect><circle cx="110" cy="40" r="3" fill="#4CFF6A"></circle></svg>
@@ -80,7 +93,7 @@ details summary::-webkit-details-marker{display:none}
 <button type="button" onClick="{{ item.pick }}" aria-label="{{item.label}}" aria-pressed="{{item.pressed}}" style="width: 44px; height: 44px; border-radius: 50%; padding: 4px; background: transparent; cursor: pointer; border: 1px solid {{item.ring}}"><span style="display: block; width: 100%; height: 100%; border-radius: 50%; background: {{item.hex}}; box-shadow: inset 0 0 0 1px rgba(237,237,232,0.12)"></span></button>
 </sc-for>
 </div>
-<div style="font-size: 13px; color: #8A8B82; pointer-events: none">{{colorName}}</div>
+<div style="font-size: 13px; color: #C9C9C0; text-shadow: 0 1px 3px rgba(0,0,0,0.7); pointer-events: none">{{colorName}}</div>
 </div>
 </div>
 </div>
@@ -95,7 +108,7 @@ details summary::-webkit-details-marker{display:none}
 </div>
 </section>
 
-<section id="imkoniyatlar" style="max-width: 1280px; margin: 0 auto; padding: 120px 24px 96px; display: flex; flex-direction: column; gap: 48px">
+<section id="imkoniyatlar" class="mc-sec" style="max-width: 1280px; margin: 0 auto; padding: 120px 24px 96px; display: flex; flex-direction: column; gap: 48px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.05; letter-spacing: -0.025em; max-width: 640px">{{t.featH}}</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #A3A39A; max-width: 380px">{{t.featP}}</p>
@@ -124,7 +137,7 @@ details summary::-webkit-details-marker{display:none}
 </div>
 </section>
 
-<section id="qanday" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 120px; display: flex; flex-direction: column; gap: 32px">
+<section id="qanday" class="mc-sec" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 120px; display: flex; flex-direction: column; gap: 32px">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.05; letter-spacing: -0.025em">{{t.howH}}</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
 <div class="mc-sticky" style="flex: 1.2 1 440px; min-width: 0; position: sticky; top: 24px; height: 600px; border-radius: 24px; background: #101110; border: 1px solid rgba(237,237,232,0.08); overflow: hidden">
@@ -144,7 +157,7 @@ details summary::-webkit-details-marker{display:none}
 </div>
 </section>
 
-<section id="modellar" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 120px; display: flex; flex-direction: column; gap: 40px">
+<section id="modellar" class="mc-sec" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 120px; display: flex; flex-direction: column; gap: 40px">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(36px, 4.2vw, 56px); letter-spacing: -0.025em">{{t.modH}}</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: stretch">
 <div style="background: #131411; border: 1px solid rgba(237,237,232,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
@@ -180,7 +193,7 @@ details summary::-webkit-details-marker{display:none}
 </div>
 </section>
 
-<section id="savollar" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 120px; display: flex; flex-wrap: wrap; gap: 48px">
+<section id="savollar" class="mc-sec" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 120px; display: flex; flex-wrap: wrap; gap: 48px">
 <h2 style="margin: 0; flex: 1 1 280px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(36px, 4.2vw, 56px); letter-spacing: -0.025em">{{t.faqH}}</h2>
 <div style="flex: 2 1 560px; border-top: 1px solid rgba(237,237,232,0.08)">
 <details style="border-bottom: 1px solid rgba(237,237,232,0.08); padding: 20px 0"><summary style="font-size: 18px; font-weight: 500">{{t.q1}}</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #A3A39A">{{t.a1}}</p></details>
@@ -259,7 +272,7 @@ var MC_T = {
     q2: 'Oddiy paket sig‘adimi?', a2: 'Ha. Halqa paketni mahkam ushlab turadi, tashqaridan u ko‘rinmaydi.',
     q3: 'Yetkazib berasizlarmi?', a3: 'Toshkent bo‘ylab ertasi kuni, viloyatlarga 2–3 kunda.',
     q4: 'Kafolat bormi?', a4: 'Sensor va qopqoq mexanizmiga 1 yil kafolat beriladi.',
-    ctaH: 'Buyurtma telefon orqali', ctaP: 'Qo‘ng‘iroq qiling yoki Telegramda yozing: +998 90 123 45 67', ctaB: 'Qo‘ng‘iroq qilish'
+    ctaH: 'Buyurtma telefon orqali', ctaP: 'Qo‘ng‘iroq qiling yoki Telegramda yozing: +998 90 123 45 67', ctaB: 'Qo‘ng‘iroq qilish'
   },
   ru: {
     nav1: 'Возможности', nav2: 'Как работает', nav3: 'Модели', nav4: 'Вопросы', order: 'Заказать',
@@ -289,7 +302,7 @@ var MC_T = {
     q2: 'Подходят обычные пакеты?', a2: 'Да. Кольцо крепко держит пакет, снаружи его не видно.',
     q3: 'Есть доставка?', a3: 'По Ташкенту на следующий день, в регионы за 2–3 дня.',
     q4: 'Есть гарантия?', a4: 'На датчик и механизм крышки действует гарантия 1 год.',
-    ctaH: 'Заказ по телефону', ctaP: 'Позвоните или напишите в Telegram: +998 90 123 45 67', ctaB: 'Позвонить'
+    ctaH: 'Заказ по телефону', ctaP: 'Позвоните или напишите в Telegram: +998 90 123 45 67', ctaB: 'Позвонить'
   }
 };
 var MC_STEPS = [
@@ -533,7 +546,8 @@ class Component extends DCLogic {
     }
     var sv = this._story;
     if (sv) {
-      var best = 0, bd = 1e9, mid = window.innerHeight / 2;
+      var rc = sv.cv.getBoundingClientRect(), edge = (rc.top <= 1 && rc.bottom < window.innerHeight * 0.6) ? rc.bottom : 0;
+      var best = 0, bd = 1e9, mid = (edge + window.innerHeight) / 2;
       for (var k = 0; k < 4; k++) { var el = document.getElementById('mc-step-' + k); if (!el) continue; var r = el.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = k; } }
       if (best !== this.state.step) this.setState({ step: best });
       var st = MC_STEPS[this.state.step] || MC_STEPS[0];
