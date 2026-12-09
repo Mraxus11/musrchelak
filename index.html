@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musr Chelak — sensorli chiqindi qutisi</title>
+<meta name="description" content="Musr Chelak: qo‘l tegizmasdan ochiladigan sensorli chiqindi qutisi. Titan korpus, filtr va iliq LED chiziq.">
+<meta name="theme-color" content="#0B0C0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#0B0C0A;overflow-x:clip}
+a{color:#EDEDE8}a:hover{color:#FFFFFF}
+a,button{transition:color .15s ease,background-color .15s ease,border-color .15s ease}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #D4FF3A;outline-offset:3px}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.mc-num{font-variant-numeric:tabular-nums}
+.mc-step h3,.mc-step p{transition:color .3s ease}
+@media (max-width: 900px){.mc-call{display:none !important}.mc-sticky{position:relative !important;top:0 !important;height:420px !important}.mc-stepbox{min-height:0 !important;padding:24px 0 !important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family: Inter, system-ui, sans-serif; color: #EDEDE8; background: #0B0C0A; min-height: 100vh">
+
+<header style="border-bottom: 1px solid rgba(237,237,232,0.08)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 20px">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: {{accent}}"></span>musr chelak</a>
+<nav aria-label="Asosiy" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<a href="#imkoniyatlar" style="text-decoration: none; color: #A3A39A">{{t.nav1}}</a>
+<a href="#qanday" style="text-decoration: none; color: #A3A39A">{{t.nav2}}</a>
+<a href="#modellar" style="text-decoration: none; color: #A3A39A">{{t.nav3}}</a>
+<a href="#savollar" style="text-decoration: none; color: #A3A39A">{{t.nav4}}</a>
+<div role="group" aria-label="Til" style="display: flex; border: 1px solid rgba(237,237,232,0.16); border-radius: 10px; padding: 2px">
+<button type="button" onClick="{{ setUz }}" aria-pressed="{{uzPressed}}" style="font: inherit; font-size: 13px; min-width: 40px; min-height: 36px; border: 0; border-radius: 8px; cursor: pointer; background: {{uz.bg}}; color: {{uz.fg}}">O‘z</button>
+<button type="button" onClick="{{ setRu }}" aria-pressed="{{ruPressed}}" style="font: inherit; font-size: 13px; min-width: 40px; min-height: 36px; border: 0; border-radius: 8px; cursor: pointer; background: {{ru.bg}}; color: {{ru.fg}}">Ру</button>
+</div>
+<a href="#buyurtma" style="text-decoration: none; background: #EDEDE8; color: #0B0C0A; padding: 0 16px; border-radius: 10px; font-weight: 500; min-height: 40px; box-sizing: border-box; display: inline-flex; align-items: center">{{t.order}}</a>
+</nav>
+</div>
+</header>
+
+<section id="top" style="max-width: 1280px; margin: 0 auto; padding: 0 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 48px 0">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(44px, 5.6vw, 76px); line-height: 1; letter-spacing: -0.03em; overflow-wrap: break-word">{{t.h1}}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #A3A39A; max-width: 420px">{{t.lead}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#modellar" style="text-decoration: none; background: {{accent}}; color: #0B0C0A; padding: 0 24px; border-radius: 12px; font-weight: 500; font-size: 16px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">{{t.order}}</a>
+<button type="button" onClick="{{ toggleLid }}" style="font: inherit; font-weight: 500; font-size: 16px; background: transparent; color: #EDEDE8; border: 1px solid rgba(237,237,232,0.16); padding: 0 24px; border-radius: 12px; min-height: 52px; cursor: pointer">{{lidLabel}}</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 8px">
+<span style="font-size: 13px; color: #8A8B82">{{t.size}}</span>
+<div role="group" aria-label="{{t.size}}" style="display: flex; flex-wrap: wrap; align-self: flex-start; border: 1px solid rgba(237,237,232,0.16); border-radius: 12px; padding: 2px">
+<sc-for list="{{ sizes }}" as="item" hint-placeholder-count="3">
+<button type="button" onClick="{{ item.pick }}" aria-pressed="{{item.pressed}}" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 10px; cursor: pointer; background: {{item.bg}}; color: {{item.fg}}">{{item.label}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="flex: 1.5 1 520px; min-width: 0; height: clamp(460px, 52vw, 680px); position: relative">
+<sc-if value="{{ noGL }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center">
+<svg width="220" height="320" viewBox="0 0 220 320" role="img" aria-label="Musr chelak"><rect x="30" y="70" width="160" height="240" rx="22" fill="{{binHex}}"></rect><rect x="26" y="58" width="168" height="16" rx="4" fill="#C9CCD0"></rect><rect x="24" y="22" width="172" height="40" rx="14" fill="#141516"></rect><rect x="88" y="34" width="44" height="12" rx="6" fill="#050505"></rect><circle cx="110" cy="40" r="3" fill="#4CFF6A"></circle></svg>
+</div>
+</sc-if>
+<canvas id="mc-bin" ref="{{ heroRef }}" role="img" aria-label="3D musr chelak" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab"></canvas>
+<div class="mc-call" style="position: absolute; right: 0; top: 18%; display: flex; align-items: center; gap: 12px; pointer-events: none; font-size: 13px; color: #A3A39A"><span style="width: 48px; height: 1px; background: rgba(237,237,232,0.16)"></span>{{t.call1}}</div>
+<div class="mc-call" style="position: absolute; left: 0; top: 26%; display: flex; align-items: center; gap: 12px; pointer-events: none; font-size: 13px; color: #A3A39A">{{t.call2}}<span style="width: 48px; height: 1px; background: rgba(237,237,232,0.16)"></span></div>
+<div style="position: absolute; right: 0; top: 12px; display: flex; gap: 8px">
+<button type="button" onClick="{{ toggleXray }}" aria-pressed="{{xrayPressed}}" style="font: inherit; font-size: 13px; min-height: 36px; padding: 0 12px; border-radius: 10px; cursor: pointer; background: rgba(11,12,10,0.7); color: #EDEDE8; border: 1px solid rgba(237,237,232,0.16)">{{xrayLabel}}</button>
+<button type="button" onClick="{{ toggleScene }}" style="font: inherit; font-size: 13px; min-height: 36px; padding: 0 12px; border-radius: 10px; cursor: pointer; background: rgba(11,12,10,0.7); color: #EDEDE8; border: 1px solid rgba(237,237,232,0.16)">{{sceneLabel}}</button>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div role="group" aria-label="{{t.body}}" style="display: flex; gap: 8px">
+<sc-for list="{{ swatches }}" as="item" hint-placeholder-count="4">
+<button type="button" onClick="{{ item.pick }}" aria-label="{{item.label}}" aria-pressed="{{item.pressed}}" style="width: 44px; height: 44px; border-radius: 50%; padding: 4px; background: transparent; cursor: pointer; border: 1px solid {{item.ring}}"><span style="display: block; width: 100%; height: 100%; border-radius: 50%; background: {{item.hex}}; box-shadow: inset 0 0 0 1px rgba(237,237,232,0.12)"></span></button>
+</sc-for>
+</div>
+<div style="font-size: 13px; color: #8A8B82; pointer-events: none">{{colorName}}</div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="{{t.nav1}}" style="border-top: 1px solid rgba(237,237,232,0.08); border-bottom: 1px solid rgba(237,237,232,0.08)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); font-size: 15px">
+<div style="padding: 20px 0; display: flex; flex-direction: column; gap: 4px"><span style="color: #8A8B82; font-size: 13px">{{t.f1k}}</span><span>{{t.f1v}}</span></div>
+<div style="padding: 20px 0; display: flex; flex-direction: column; gap: 4px"><span style="color: #8A8B82; font-size: 13px">{{t.f2k}}</span><span>{{t.f2v}}</span></div>
+<div style="padding: 20px 0; display: flex; flex-direction: column; gap: 4px"><span style="color: #8A8B82; font-size: 13px">{{t.f3k}}</span><span>{{t.f3v}}</span></div>
+<div style="padding: 20px 0; display: flex; flex-direction: column; gap: 4px"><span style="color: #8A8B82; font-size: 13px">{{t.f4k}}</span><span>{{t.f4v}}</span></div>
+</div>
+</section>
+
+<section id="imkoniyatlar" style="max-width: 1280px; margin: 0 auto; padding: 120px 24px 96px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.05; letter-spacing: -0.025em; max-width: 640px">{{t.featH}}</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #A3A39A; max-width: 380px">{{t.featP}}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #131411; border: 1px solid rgba(237,237,232,0.08); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A3A39A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a2 2 0 0 1 4 0v5"></path><path d="M11 10V4a2 2 0 0 1 4 0v6"></path><path d="M15 10V7a2 2 0 0 1 4 0v7a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L3 14a2 2 0 0 1 3.4-2L8 14"></path></svg>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 500">{{t.c1h}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A3A39A">{{t.c1p}}</p>
+</div>
+<div style="background: #131411; border: 1px solid rgba(237,237,232,0.08); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A3A39A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6 6-10z"></path><path d="M9 14a3 3 0 0 0 3 3"></path></svg>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 500">{{t.c2h}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A3A39A">{{t.c2p}}</p>
+</div>
+<div style="background: #131411; border: 1px solid rgba(237,237,232,0.08); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A3A39A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8V5h6v3"></path><path d="M12 12v5"></path><path d="M9.5 14.5 12 12l2.5 2.5"></path></svg>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 500">{{t.c3h}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A3A39A">{{t.c3p}}</p>
+</div>
+<div style="background: #131411; border: 1px solid rgba(237,237,232,0.08); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A3A39A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M17 9l4 6"></path><path d="M21 9l-4 6"></path></svg>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 500">{{t.c4h}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A3A39A">{{t.c4p}}</p>
+</div>
+</div>
+</section>
+
+<section id="qanday" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 120px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.05; letter-spacing: -0.025em">{{t.howH}}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div class="mc-sticky" style="flex: 1.2 1 440px; min-width: 0; position: sticky; top: 24px; height: 600px; border-radius: 24px; background: #101110; border: 1px solid rgba(237,237,232,0.08); overflow: hidden">
+<canvas id="mc-story" ref="{{ storyRef }}" role="img" aria-label="3D musr chelak" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+</div>
+<ol style="flex: 1 1 360px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{ steps }}" as="item" hint-placeholder-count="4">
+<li id="{{item.id}}" class="mc-step mc-stepbox" style="min-height: 440px; box-sizing: border-box; padding: 160px 0 0; display: flex; gap: 20px; border-top: 1px solid rgba(237,237,232,0.08)">
+<span class="mc-num" style="font-family: 'Space Grotesk', sans-serif; color: {{item.pcolor}}; width: 24px; flex: none; font-size: 18px">{{item.n}}</span>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 500; line-height: 1.15; color: {{item.color}}">{{item.h}}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: {{item.pcolor}}; max-width: 360px">{{item.p}}</p>
+</div>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<section id="modellar" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 120px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(36px, 4.2vw, 56px); letter-spacing: -0.025em">{{t.modH}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: stretch">
+<div style="background: #131411; border: 1px solid rgba(237,237,232,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 500">{{t.m1}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A3A39A">{{t.m1p}}</p>
+<div class="mc-num" style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 500">349 000 <span style="font-size: 16px; color: #8A8B82">{{t.sum}}</span></div>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.9; color: #C9C9C0"><li>{{t.m1a}}</li><li>{{t.m1b}}</li><li>{{t.m1c}}</li></ul>
+<div style="margin-top: auto; display: flex; gap: 8px">
+<a href="#buyurtma" style="flex: 1; text-decoration: none; text-align: center; border: 1px solid rgba(237,237,232,0.16); padding: 14px; border-radius: 12px; font-weight: 500">{{t.choose}}</a>
+<button type="button" onClick="{{ showS }}" style="font: inherit; font-weight: 500; background: transparent; color: #A3A39A; border: 0; padding: 0 12px; min-height: 48px; cursor: pointer">{{t.show3d}}</button>
+</div>
+</div>
+<div style="background: #181A16; border: 1px solid {{accent}}; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 500">{{t.m2}}</h3><span style="font-size: 13px; color: #A3A39A">{{t.home}}</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A3A39A">{{t.m2p}}</p>
+<div class="mc-num" style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 500">599 000 <span style="font-size: 16px; color: #8A8B82">{{t.sum}}</span></div>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.9; color: #C9C9C0"><li>{{t.m2a}}</li><li>{{t.m2b}}</li><li>{{t.m2c}}</li></ul>
+<div style="margin-top: auto; display: flex; gap: 8px">
+<a href="#buyurtma" style="flex: 1; text-decoration: none; text-align: center; background: {{accent}}; color: #0B0C0A; padding: 15px; border-radius: 12px; font-weight: 500">{{t.choose}}</a>
+<button type="button" onClick="{{ showM }}" style="font: inherit; font-weight: 500; background: transparent; color: #A3A39A; border: 0; padding: 0 12px; min-height: 48px; cursor: pointer">{{t.show3d}}</button>
+</div>
+</div>
+<div style="background: #131411; border: 1px solid rgba(237,237,232,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 500">{{t.m3}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A3A39A">{{t.m3p}}</p>
+<div class="mc-num" style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 500">899 000 <span style="font-size: 16px; color: #8A8B82">{{t.sum}}</span></div>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.9; color: #C9C9C0"><li>{{t.m3a}}</li><li>{{t.m3b}}</li><li>{{t.m3c}}</li></ul>
+<div style="margin-top: auto; display: flex; gap: 8px">
+<a href="#buyurtma" style="flex: 1; text-decoration: none; text-align: center; border: 1px solid rgba(237,237,232,0.16); padding: 14px; border-radius: 12px; font-weight: 500">{{t.choose}}</a>
+<button type="button" onClick="{{ showL }}" style="font: inherit; font-weight: 500; background: transparent; color: #A3A39A; border: 0; padding: 0 12px; min-height: 48px; cursor: pointer">{{t.show3d}}</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="savollar" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 120px; display: flex; flex-wrap: wrap; gap: 48px">
+<h2 style="margin: 0; flex: 1 1 280px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(36px, 4.2vw, 56px); letter-spacing: -0.025em">{{t.faqH}}</h2>
+<div style="flex: 2 1 560px; border-top: 1px solid rgba(237,237,232,0.08)">
+<details style="border-bottom: 1px solid rgba(237,237,232,0.08); padding: 20px 0"><summary style="font-size: 18px; font-weight: 500">{{t.q1}}</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #A3A39A">{{t.a1}}</p></details>
+<details style="border-bottom: 1px solid rgba(237,237,232,0.08); padding: 20px 0"><summary style="font-size: 18px; font-weight: 500">{{t.q2}}</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #A3A39A">{{t.a2}}</p></details>
+<details style="border-bottom: 1px solid rgba(237,237,232,0.08); padding: 20px 0"><summary style="font-size: 18px; font-weight: 500">{{t.q3}}</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #A3A39A">{{t.a3}}</p></details>
+<details style="border-bottom: 1px solid rgba(237,237,232,0.08); padding: 20px 0"><summary style="font-size: 18px; font-weight: 500">{{t.q4}}</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #A3A39A">{{t.a4}}</p></details>
+</div>
+</section>
+
+<section id="buyurtma" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 72px">
+<div style="background: #131411; border: 1px solid rgba(237,237,232,0.08); border-radius: 24px; padding: 64px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; flex: 1 1 420px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.025em">{{t.ctaH}}</h2>
+<p class="mc-num" style="margin: 0; font-size: 18px; line-height: 1.5; color: #A3A39A">{{t.ctaP}}</p>
+</div>
+<a href="#top" style="text-decoration: none; background: {{accent}}; color: #0B0C0A; padding: 0 28px; border-radius: 12px; font-weight: 500; font-size: 17px; min-height: 56px; box-sizing: border-box; display: inline-flex; align-items: center">{{t.ctaB}}</a>
+</div>
+</section>
+
+<footer style="max-width: 1280px; margin: 0 auto; padding: 24px 24px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #8A8B82">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 500; color: #EDEDE8">musr chelak</span>
+<span>© 2026 Musr Chelak</span>
+</footer>
+
+</div>
+</template>
+<script>
+// Minimal base class for the page component (state + setState that re-renders).
+(function(){
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  DCLogic.prototype.setState = function (p) {
+    var ch = false; for (var k in p) if (this.state[k] !== p[k]) { this.state[k] = p[k]; ch = true; }
+    if (ch && this._render) this._render();
+  };
+
+})();
+
+
+var MC_COLORS = [
+  { id: 'titan', uz: 'Titan', ru: 'Титан', hex: '#A39B8E' },
+  { id: 'grafit', uz: 'Grafit', ru: 'Графит', hex: '#6A6E74' },
+  { id: 'qor', uz: 'Qor', ru: 'Снег', hex: '#E4E2DC' },
+  { id: 'bronza', uz: 'Bronza', ru: 'Бронза', hex: '#8C6B4E' }
+];
+var MC_SIZES = [
+  { id: 'S', uz: 'Mini · 12 L', ru: 'Мини · 12 л', k: [0.8, 0.72] },
+  { id: 'M', uz: 'Uy · 30 L', ru: 'Дом · 30 л', k: [1.0, 1.0] },
+  { id: 'L', uz: 'Oila · 40 L', ru: 'Семья · 40 л', k: [1.3, 1.02] }
+];
+var MC_T = {
+  uz: {
+    nav1: 'Imkoniyatlar', nav2: 'Qanday ishlaydi', nav3: 'Modellar', nav4: 'Savollar', order: 'Buyurtma berish',
+    h1: 'Qopqog‘i o‘zi ochiladigan musr chelak',
+    lead: 'Qo‘lingizni yaqinlashtiring, qopqoq ochiladi. Hid ichida qoladi, paket ko‘rinmaydi.',
+    open: 'Qopqoqni ochish', close: 'Qopqoqni yopish', xrayOn: 'Ichini ko‘rish', xrayOff: 'Ichini yopish',
+    sceneOn: 'Oshxonada', sceneOff: 'Bo‘sh fonda',
+    call1: 'Sensor va iliq LED chiziq', call2: 'Teshikli filtr paneli', body: 'Korpus', size: 'O‘lcham',
+    hint: 'Yaqinlashing: ochiladi. Torting: aylanadi',
+    f1k: 'Ochilish', f1v: 'Infraqizil sensor', f2k: 'Hid', f2v: 'Ko‘mir filtri', f3k: 'Yopilish', f3v: 'Sekin va ovozsiz', f4k: 'Zaryad', f4v: 'USB-C',
+    featH: 'Oshxonada eng ko‘p ochiladigan narsa', featP: 'Shuning uchun u qo‘lga tegmasligi, hid chiqarmasligi va ko‘zga tashlanmasligi kerak.',
+    c1h: 'Qo‘l tekkizmaysiz', c1p: 'Go‘sht kesayotganda ham, xamir qorayotganda ham qopqoqni ushlash shart emas.',
+    c2h: 'Hid chiqmaydi', c2p: 'Qopqoq zich yopiladi, ichida almashtiriladigan ko‘mir filtri bor.',
+    c3h: 'Oson tozalanadi', c3p: 'Ichki chelak bir harakatda chiqadi. Yuvasiz, quritasiz, joyiga qo‘yasiz.',
+    c4h: 'Jim yopiladi', c4p: 'Qopqoq sekin tushadi, taqillamaydi. Kechasi hech kim uyg‘onmaydi.',
+    howH: 'Qanday ishlaydi',
+    s1h: 'Qo‘lingizni yaqinlashtirasiz', s1p: 'Halqadagi sensor harakatni sezadi va iliq LED chiziq yonadi.',
+    s2h: 'Qopqoq ochiladi', s2p: 'Panel orqaga ko‘tariladi. Chiqindini tashlaysiz, hech narsaga tegmaysiz.',
+    s3h: 'Hid ichida qoladi', s3p: 'Qopqoq ostidagi ko‘mir filtri hidni yutadi. Ichki chelak paketni yashirib turadi.',
+    s4h: 'O‘zi yopiladi', s4p: 'Qo‘lingizni olganingizdan bir necha soniya o‘tib, qopqoq jimgina yopiladi.',
+    modH: 'Modellar', show3d: '3D’da ko‘rish', choose: 'Tanlash', sum: 'so‘m', home: 'Oshxona uchun',
+    m1: 'Mini', m1p: 'Hammom, ofis va bolalar xonasi uchun.', m1a: '12 litr', m1b: 'Sensorli qopqoq', m1c: '4 xil rang',
+    m2: 'Uy', m2p: 'Ko‘mir filtri va olinadigan ichki chelak bilan.', m2a: '30 litr', m2b: 'Sensorli qopqoq va hid filtri', m2c: 'Olinadigan ichki chelak',
+    m3: 'Oila', m3p: 'Katta oila uchun keng chelak.', m3a: '40 litr', m3b: 'Sensorli qopqoq va hid filtri', m3c: 'Jim yopilish',
+    faqH: 'Savollar',
+    q1: 'Sensor nima bilan ishlaydi?', a1: 'USB-C orqali zaryadlanadi. Bir marta zaryadlash bir necha oyga yetadi.',
+    q2: 'Oddiy paket sig‘adimi?', a2: 'Ha. Halqa paketni mahkam ushlab turadi, tashqaridan u ko‘rinmaydi.',
+    q3: 'Yetkazib berasizlarmi?', a3: 'Toshkent bo‘ylab ertasi kuni, viloyatlarga 2–3 kunda.',
+    q4: 'Kafolat bormi?', a4: 'Sensor va qopqoq mexanizmiga 1 yil kafolat beriladi.',
+    ctaH: 'Buyurtma telefon orqali', ctaP: 'Qo‘ng‘iroq qiling yoki Telegramda yozing: +998 90 123 45 67', ctaB: 'Qo‘ng‘iroq qilish'
+  },
+  ru: {
+    nav1: 'Возможности', nav2: 'Как работает', nav3: 'Модели', nav4: 'Вопросы', order: 'Заказать',
+    h1: 'Мусорное ведро, которое открывается само',
+    lead: 'Поднесите руку, и крышка откроется. Запах остаётся внутри, пакета не видно.',
+    open: 'Открыть крышку', close: 'Закрыть крышку', xrayOn: 'Заглянуть внутрь', xrayOff: 'Скрыть внутренности',
+    sceneOn: 'На кухне', sceneOff: 'На пустом фоне',
+    call1: 'Датчик и тёплая LED-полоса', call2: 'Перфорированная панель фильтра', body: 'Корпус', size: 'Размер',
+    hint: 'Поднесите руку: откроется. Потяните: повернётся',
+    f1k: 'Открытие', f1v: 'Инфракрасный датчик', f2k: 'Запах', f2v: 'Угольный фильтр', f3k: 'Закрытие', f3v: 'Плавно и бесшумно', f4k: 'Зарядка', f4v: 'USB-C',
+    featH: 'Вещь, которую на кухне открывают чаще всего', featP: 'Поэтому её не нужно трогать руками, она не пахнет и не бросается в глаза.',
+    c1h: 'Без касаний', c1p: 'Даже когда режете мясо или месите тесто, крышку держать не нужно.',
+    c2h: 'Без запаха', c2p: 'Крышка закрывается плотно, внутри сменный угольный фильтр.',
+    c3h: 'Легко мыть', c3p: 'Внутреннее ведро вынимается одним движением. Помыли, высушили, поставили на место.',
+    c4h: 'Тихо закрывается', c4p: 'Крышка опускается плавно, без стука. Ночью никто не проснётся.',
+    howH: 'Как это работает',
+    s1h: 'Вы подносите руку', s1p: 'Датчик в кольце замечает движение, загорается тёплая LED-полоса.',
+    s2h: 'Крышка открывается', s2p: 'Панель поднимается назад. Выбрасываете мусор, ни к чему не прикасаясь.',
+    s3h: 'Запах остаётся внутри', s3p: 'Угольный фильтр под крышкой поглощает запах. Внутреннее ведро прячет пакет.',
+    s4h: 'Закрывается само', s4p: 'Через несколько секунд после того, как вы убрали руку, крышка тихо закрывается.',
+    modH: 'Модели', show3d: 'Показать в 3D', choose: 'Выбрать', sum: 'сум', home: 'Для кухни',
+    m1: 'Мини', m1p: 'Для ванной, офиса и детской.', m1a: '12 литров', m1b: 'Сенсорная крышка', m1c: '4 цвета',
+    m2: 'Дом', m2p: 'С угольным фильтром и съёмным внутренним ведром.', m2a: '30 литров', m2b: 'Сенсорная крышка и фильтр', m2c: 'Съёмное внутреннее ведро',
+    m3: 'Семья', m3p: 'Вместительное ведро для большой семьи.', m3a: '40 литров', m3b: 'Сенсорная крышка и фильтр', m3c: 'Тихое закрывание',
+    faqH: 'Вопросы',
+    q1: 'От чего работает датчик?', a1: 'Заряжается через USB-C. Одной зарядки хватает на несколько месяцев.',
+    q2: 'Подходят обычные пакеты?', a2: 'Да. Кольцо крепко держит пакет, снаружи его не видно.',
+    q3: 'Есть доставка?', a3: 'По Ташкенту на следующий день, в регионы за 2–3 дня.',
+    q4: 'Есть гарантия?', a4: 'На датчик и механизм крышки действует гарантия 1 год.',
+    ctaH: 'Заказ по телефону', ctaP: 'Позвоните или напишите в Telegram: +998 90 123 45 67', ctaB: 'Позвонить'
+  }
+};
+var MC_STEPS = [
+  { lid: 0, xray: 0 },
+  { lid: 1, xray: 0 },
+  { lid: 0, xray: 1 },
+  { lid: 0, xray: 0 }
+];
+function mcRgb(h) { h = String(h || '#000000').replace('#', ''); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
+var MCM = {
+  mul: function (a, b) { var o = new Array(16); for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) { var s = 0; for (var k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; },
+  t: function (x, y, z) { return [1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]; },
+  s: function (x, y, z) { return [x,0,0,0, 0,y,0,0, 0,0,z,0, 0,0,0,1]; },
+  ry: function (a) { var c = Math.cos(a), s = Math.sin(a); return [c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]; },
+  rx: function (a) { var c = Math.cos(a), s = Math.sin(a); return [1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]; },
+  persp: function (f, asp, n, fa) { var t = 1 / Math.tan(f / 2); return [t/asp,0,0,0, 0,t,0,0, 0,0,(fa+n)/(n-fa),-1, 0,0,2*fa*n/(n-fa),0]; },
+  look: function (e, c, u) {
+    var z = [e[0]-c[0], e[1]-c[1], e[2]-c[2]], zl = Math.hypot(z[0], z[1], z[2]); z = z.map(function (v) { return v / zl; });
+    var x = [u[1]*z[2]-u[2]*z[1], u[2]*z[0]-u[0]*z[2], u[0]*z[1]-u[1]*z[0]], xl = Math.hypot(x[0], x[1], x[2]); x = x.map(function (v) { return v / xl; });
+    var y = [z[1]*x[2]-z[2]*x[1], z[2]*x[0]-z[0]*x[2], z[0]*x[1]-z[1]*x[0]];
+    var d = function (a) { return -(a[0]*e[0] + a[1]*e[1] + a[2]*e[2]); };
+    return [x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0, d(x),d(y),d(z),1];
+  }
+};
+var MC_VS = 'attribute vec3 p;attribute vec3 n;uniform mat4 uP;uniform mat4 uV;uniform mat4 uM;varying vec3 vN;varying vec3 vW;varying vec3 vL;void main(){vec4 w=uM*vec4(p,1.0);vW=w.xyz;vN=(uM*vec4(n,0.0)).xyz;vL=p;gl_Position=uP*uV*w;}';
+var MC_FS = 'precision mediump float;varying vec3 vN;varying vec3 vW;varying vec3 vL;uniform vec3 uC;uniform vec3 uE;uniform float uMet;uniform float uMode;uniform float uAlpha;' +
+  'float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}' +
+  'vec3 shade(vec3 base,float met,vec3 N,vec3 V,float spw){' +
+  'vec3 L1=normalize(vec3(-0.75,0.6,0.55));vec3 L2=normalize(vec3(0.9,0.35,-0.2));' +
+  'float d1=max(dot(N,L1),0.0);float d2=max(dot(N,L2),0.0);' +
+  'vec3 H=normalize(L1+V);float sp=pow(max(dot(N,H),0.0),mix(40.0,140.0,met));' +
+  'float hemi=0.5+0.5*N.y;vec3 amb=mix(vec3(0.09,0.085,0.08),vec3(0.42,0.4,0.37),hemi)*0.6;' +
+  'vec3 R=reflect(-V,N);float win=smoothstep(-0.75,-0.45,R.x)*smoothstep(-0.05,0.35,R.x+0.0)*0.0+smoothstep(-0.9,-0.55,R.x)*(1.0-smoothstep(-0.3,-0.1,R.x))*smoothstep(-0.1,0.3,R.y);' +
+  'vec3 env=mix(vec3(0.10,0.09,0.08),vec3(0.55,0.52,0.48),smoothstep(-0.3,0.6,R.y))+vec3(1.0,0.93,0.82)*win*1.3+vec3(0.6,0.62,0.66)*smoothstep(0.5,0.9,R.x)*0.35;' +
+  'vec3 col=base*(amb+d1*vec3(1.0,0.92,0.8)*1.05+d2*vec3(0.55,0.62,0.75)*0.3);' +
+  'col=mix(col,env*base*1.25,met*0.85);' +
+  'col+=vec3(1.0,0.95,0.88)*sp*mix(0.25,1.1,met)*spw;' +
+  'col+=vec3(0.8)*pow(1.0-max(dot(N,V),0.0),3.0)*0.08;' +
+  'col*=0.6+0.4*smoothstep(-0.2,1.0,vW.y);' +
+  'return col;}' +
+  'vec4 outc(vec3 col,float fr){col=col/(1.0+col*0.35);float al=uAlpha;if(al<0.99){al=clamp(al+fr*0.55,0.0,1.0);}return vec4(pow(col,vec3(1.0/2.2)),al);}' +
+  'void main(){' +
+  'if(uMode>0.5&&uMode<1.5){float d=length(vL.xz);float a=smoothstep(1.5,0.3,d)*0.8;gl_FragColor=vec4(0.0,0.0,0.0,a*uAlpha);return;}' +
+  'if(uMode>1.5&&uMode<2.5){gl_FragColor=vec4(uC,1.0);return;}' +
+  'if(uMode>2.5&&uMode<3.5){float d=length(vL.xz);float a=smoothstep(2.6,0.4,d)*0.07;gl_FragColor=vec4(0.95,0.92,0.86,a*uAlpha);return;}' +
+  'if(uMode>3.5&&uMode<4.5){vec2 q=vec2(vL.x/1.8,vL.y/1.2);vec2 f=fract(q);float seam=1.0-0.45*(1.0-step(0.006,f.x)*step(0.01,f.y));' +
+  'vec2 th=fract(q*2.0)-0.5;float hole=smoothstep(0.035,0.02,length(th*vec2(1.8,1.2)));' +
+  'float n=hs(floor(vL.xy*60.0))*0.06+hs(floor(vL.xy*7.0))*0.05;' +
+  'float sun=smoothstep(0.55,0.35,abs(vL.x*0.8+vL.y*0.55-1.3))*0.9;float spot=exp(-(vL.x*vL.x)/9.0-((vL.y-1.6)*(vL.y-1.6))/6.0);' +
+  'vec3 c=pow(uC,vec3(2.2))*(0.92+n)*seam*(1.0-hole*0.6)*(0.12+0.55*spot+sun*vec3(1.0,0.86,0.66));' +
+  'float a=(1.0-smoothstep(2.4,4.2,abs(vL.x)))*(1.0-smoothstep(3.4,4.6,vL.y))*uAlpha;' +
+  'gl_FragColor=vec4(pow(c,vec3(1.0/2.2)),a);return;}' +
+  'if(uMode>4.5&&uMode<5.5){float sz=vL.z+0.3;float spot=exp(-(vL.x*vL.x+sz*sz)/6.0);float n=hs(floor(vL.xz*50.0))*0.05;' +
+  'float sun=smoothstep(0.7,0.4,abs(vL.x*0.7-vL.z*0.5+0.9))*0.7;' +
+  'vec3 c=pow(uC,vec3(2.2))*(0.95+n)*(0.12+0.5*spot+sun*vec3(1.0,0.86,0.66));' +
+  'float a=(1.0-smoothstep(2.4,4.2,abs(vL.x)))*(1.0-smoothstep(1.8,3.4,vL.z))*uAlpha;' +
+  'gl_FragColor=vec4(pow(c,vec3(1.0/2.2)),a);return;}' +
+  'vec3 N=normalize(vN);vec3 V=normalize(uE-vW);if(dot(N,V)<0.0)N=-N;float fr=pow(1.0-max(dot(N,V),0.0),2.5);' +
+  'vec3 base=pow(uC,vec3(2.2));float met=uMet;float spw=1.0;' +
+  'if(uMode>5.5&&uMode<6.5){float ang=atan(vL.x,vL.z);float aa=abs(ang);float r=length(vL.xz);' +
+  'float pan=step(aa,0.7)+step(2.44,aa);' +
+  'float seam=smoothstep(0.02,0.0,abs(aa-0.7))+smoothstep(0.02,0.0,abs(aa-2.44));' +
+  'base*=0.95+0.07*hs(vec2(floor(ang*r*500.0),0.0));' +
+  'vec3 glass=vec3(0.075,0.08,0.085)*(0.8+0.5*smoothstep(0.4,2.0,aa)*0.0+0.3*smoothstep(0.5,3.0,vL.y));' +
+  'float pm=step(aa,0.5)*step(0.4,vL.y)*step(vL.y,1.85);' +
+  'vec2 g=vec2(ang*r,vL.y*0.82)/0.05;g.x+=mod(floor(g.y),2.0)*0.5;float hole=smoothstep(0.3,0.22,length(fract(g)-0.5))*pm;' +
+  'glass=min(glass,base*0.22)+vec3(0.02,0.022,0.025)*smoothstep(0.75,0.0,abs(aa-1.1))*0.0;base=mix(glass,base,pan);met=mix(0.95,uMet,pan);spw=mix(1.6,1.0,pan);' +
+  'base*=1.0-hole*0.92;spw*=1.0-hole;base*=1.0-seam*0.85;}' +
+  'if(uMode>6.5){float n=hs(floor(vec2(vL.x*40.0+vL.y*90.0,vL.z*40.0+vL.y*90.0)));float pore=step(0.988,n);float band=sin(vL.y*70.0+vL.x*2.0+vL.z*2.0)*0.03*(1.0-abs(N.y));' +
+  'base*=(1.0+band)*(1.0-pore*0.35);met=0.0;spw=0.2;}' +
+  'gl_FragColor=outc(shade(base,met,N,V,spw),fr);}';
+
+function mcMakeView(cv) {
+  var gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false });
+  if (!gl) return null;
+  var sh = function (type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s)); return s; };
+  var pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, MC_VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, MC_FS)); gl.linkProgram(pr); gl.useProgram(pr);
+  var U = {}; ['uP','uV','uM','uC','uE','uMet','uMode','uAlpha'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+  var aP = gl.getAttribLocation(pr, 'p'), aN = gl.getAttribLocation(pr, 'n');
+  var mesh = function (pos, nor, idx) {
+    var vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pos), gl.STATIC_DRAW);
+    var nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(nor), gl.STATIC_DRAW);
+    var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+    return { vb: vb, nb: nb, ib: ib, count: idx.length };
+  };
+  var lathe = function (prof, seg) {
+    var pos = [], nor = [], idx = [], m = prof.length;
+    for (var i = 0; i < m; i++) {
+      var a = prof[Math.max(i - 1, 0)], b = prof[Math.min(i + 1, m - 1)];
+      var tr = b[0] - a[0], ty = b[1] - a[1], l = Math.hypot(tr, ty) || 1, nr = ty / l, ny = -tr / l;
+      for (var j = 0; j <= seg; j++) { var t = j / seg * Math.PI * 2, c = Math.cos(t), s = Math.sin(t); pos.push(prof[i][0] * s, prof[i][1], prof[i][0] * c); nor.push(nr * s, ny, nr * c); }
+    }
+    for (var i2 = 0; i2 < m - 1; i2++) for (var j2 = 0; j2 < seg; j2++) { var p0 = i2 * (seg + 1) + j2, p1 = p0 + seg + 1; idx.push(p0, p1, p0 + 1, p1, p1 + 1, p0 + 1); }
+    return mesh(pos, nor, idx);
+  };
+  var box = function (x0, x1, y0, y1, z0, z1) {
+    var P = [], Nn = [], I = [];
+    var face = function (a, b, c, d, n) { var o = P.length / 3; [a, b, c, d].forEach(function (q) { P.push(q[0], q[1], q[2]); Nn.push(n[0], n[1], n[2]); }); I.push(o, o + 1, o + 2, o, o + 2, o + 3); };
+    face([x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1],[0,1,0]);
+    face([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[0,0,1]);
+    face([x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[0,0,-1]);
+    face([x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0],[1,0,0]);
+    face([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[-1,0,0]);
+    return mesh(P, Nn, I);
+  };
+  var sphere = [];
+  for (var k = 0; k <= 12; k++) { var an = -Math.PI / 2 + k / 12 * Math.PI; sphere.push([Math.cos(an) * 0.05, Math.sin(an) * 0.05]); }
+  sphere[0][0] = 0; sphere[12][0] = 0;
+  var flatY = function (x0, x1, z0, z1, y) { return mesh([x0, y, z0, x1, y, z0, x1, y, z1, x0, y, z1], [0,1,0, 0,1,0, 0,1,0, 0,1,0], [0, 1, 2, 0, 2, 3]); };
+  var flatZ = function (x0, x1, y0, y1, z) { return mesh([x0, y0, z, x1, y0, z, x1, y1, z, x0, y1, z], [0,0,1, 0,0,1, 0,0,1, 0,0,1], [0, 1, 2, 0, 2, 3]); };
+  return {
+    cv: cv, gl: gl, U: U, aP: aP, aN: aN,
+    hingeZ: -0.99, topY: 3.684, frontZ: 1.03,
+    yaw: 0.35, vel: 0, lidA: 0, xr: 0, sceneA: 1, nearUntil: 0, PV: null,
+    m: {
+      foot: lathe([[0, 0], [0.76, 0], [0.8, 0.015], [0.82, 0.05], [0.82, 0.12], [0.8, 0.14]], 96),
+      body: lathe([[0, 0.13], [0.79, 0.13], [0.81, 0.168], [0.815, 0.204], [0.985, 3.12], [0.99, 3.144]], 192),
+      collar: lathe([[0.99, 3.144], [1.015, 3.156], [1.03, 3.204], [1.03, 3.6], [1.02, 3.648], [1.0, 3.672], [0.94, 3.684], [0.88, 3.678], [0.86, 3.66]], 192),
+      inner: lathe([[0.86, 3.66], [0.84, 3.54], [0.78, 0.36], [0.0, 0.36]], 96),
+      bucket: lathe([[0.0, 0.408], [0.72, 0.408], [0.76, 0.456], [0.8, 3.42], [0.83, 3.48], [0.81, 3.504]], 96),
+      lidTop: lathe([[1.0, 0.0], [1.016, 0.012], [1.016, 0.04], [0.97, 0.075], [0.8, 0.11], [0.5, 0.135], [0.0, 0.145]], 192),
+      lidUnder: lathe([[0.0, -0.002], [0.995, -0.002]], 96),
+      sensor: lathe(sphere, 16),
+      plinth: box(-1.6, 1.6, -0.36, 0, -1.5, 1.6),
+      shadow: flatY(-2, 2, -2, 2, 0.004),
+      pool: flatY(-2.6, 2.6, -2.6, 2.6, -0.355),
+      wall: flatZ(-5.5, 5.5, -0.36, 5.6, -2.4),
+      floor: flatY(-5.5, 5.5, -2.4, 4.4, -0.36)
+    }
+  };
+}
+function mcDraw(v, m, model, color, met, mode, alpha) {
+  var gl = v.gl, U = v.U;
+  gl.uniformMatrix4fv(U.uM, false, new Float32Array(model));
+  gl.uniform3fv(U.uC, color); gl.uniform1f(U.uMet, met); gl.uniform1f(U.uMode, mode); gl.uniform1f(U.uAlpha, alpha == null ? 1 : alpha);
+  gl.bindBuffer(gl.ARRAY_BUFFER, m.vb); gl.enableVertexAttribArray(v.aP); gl.vertexAttribPointer(v.aP, 3, gl.FLOAT, false, 0, 0);
+  gl.bindBuffer(gl.ARRAY_BUFFER, m.nb); gl.enableVertexAttribArray(v.aN); gl.vertexAttribPointer(v.aN, 3, gl.FLOAT, false, 0, 0);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+}
+function mcFrame(v, p) {
+  var gl = v.gl, cv = v.cv, U = v.U, M = MCM;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(1, Math.round(cv.clientWidth * dpr)), h = Math.max(1, Math.round(cv.clientHeight * dpr));
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  v.lidA += ((p.open ? 1.75 : 0) - v.lidA) * (p.open ? 0.1 : 0.06);
+  v.xr += ((p.xray ? 1 : 0) - v.xr) * 0.08;
+  v.sceneA += ((p.scene ? 1 : 0) - v.sceneA) * 0.08;
+  var eye = [0, 4.4, 9.4], PM = M.persp(0.62, w / h, 0.1, 60), VM = M.look(eye, [0, 1.75, 0], [0, 1, 0]);
+  v.PV = M.mul(PM, VM);
+  gl.uniformMatrix4fv(U.uP, false, new Float32Array(PM)); gl.uniformMatrix4fv(U.uV, false, new Float32Array(VM)); gl.uniform3fv(U.uE, eye);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.DEPTH_TEST);
+  var D = v.m, I = M.t(0, 0, 0), sx = p.size[0], sy = p.size[1];
+  gl.depthMask(false);
+  if (v.sceneA > 0.01) { mcDraw(v, D.wall, I, [0.62, 0.58, 0.53], 0, 4, v.sceneA); mcDraw(v, D.floor, I, [0.55, 0.52, 0.48], 0, 5, v.sceneA); }
+  if (v.sceneA < 0.99) mcDraw(v, D.pool, I, [1, 1, 1], 0, 3, 1 - v.sceneA);
+  gl.depthMask(true);
+  mcDraw(v, D.plinth, I, [0.85, 0.8, 0.72], 0, 7);
+  gl.depthMask(false);
+  mcDraw(v, D.shadow, M.s(sx, 1, sx), [0, 0, 0], 0, 1, 0.9);
+  gl.depthMask(true);
+  var base = M.mul(M.t(0, 0.01, 0), M.mul(M.ry(v.yaw), M.s(sx, sy * 0.82, sx)));
+  var col = p.col, ty = v.topY, hz = v.hingeZ, fz = v.frontZ, dark = [0.2, 0.2, 0.21];
+  var lid = M.mul(base, M.mul(M.t(0, ty, hz), M.mul(M.rx(-v.lidA), M.t(0, 0, -hz))));
+  var warm = p.open ? [1.0, 0.82, 0.55] : (p.blink ? [0.75 + 0.25 * Math.sin(p.t * 4), 0.6, 0.4] : [0.95, 0.76, 0.5]);
+  mcDraw(v, D.foot, base, [col[0] * 0.55, col[1] * 0.55, col[2] * 0.55], 0.9, 0);
+  mcDraw(v, D.sensor, M.mul(base, M.mul(M.t(0, 3.444, fz + 0.002), M.s(3.4, 0.22, 0.25))), warm, 0, 2);
+  mcDraw(v, D.sensor, M.mul(base, M.mul(M.t(0, ty + 0.03, hz - 0.02), M.s(5.2, 1.3, 1.8))), col, 0.9, 0);
+  if (v.xr > 0.02) {
+    mcDraw(v, D.bucket, base, [0.5, 0.52, 0.54], 0.15, 0);
+    mcDraw(v, D.sensor, M.mul(lid, M.mul(M.t(0, -0.035, 0), M.s(12, 0.7, 12))), [0.1, 0.1, 0.1], 0.0, 0);
+    mcDraw(v, D.sensor, M.mul(base, M.mul(M.t(0, 3.444, fz - 0.1), M.s(3.2, 1.6, 0.4))), [0.16, 0.42, 0.24], 0.3, 0);
+    var a = 1 - 0.82 * v.xr;
+    gl.depthMask(false);
+    mcDraw(v, D.inner, base, [0.05, 0.05, 0.055], 0.0, 0, a * 0.6);
+    mcDraw(v, D.body, base, col, 0.85, 6, a);
+    mcDraw(v, D.collar, base, col, 0.9, 0, Math.min(1, a + 0.15));
+    mcDraw(v, D.lidTop, lid, col, 0.9, 0, a);
+    gl.depthMask(true);
+  } else {
+    mcDraw(v, D.body, base, col, 0.85, 6);
+    mcDraw(v, D.inner, base, [0.04, 0.04, 0.045], 0.0, 0);
+    mcDraw(v, D.collar, base, col, 0.9, 0);
+    mcDraw(v, D.lidTop, lid, col, 0.9, 0);
+    mcDraw(v, D.lidUnder, lid, [col[0] * 0.7, col[1] * 0.7, col[2] * 0.7], 0.8, 0);
+  }
+}
+
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { color: 'titan', lid: false, size: 'M', xray: false, scene: true, lang: 'uz', step: 0, noGL: false };
+  }
+  componentDidMount() {
+    this._alive = true; this._t0 = performance.now();
+    this._col = mcRgb('#A39B8E'); this._sz = [1, 1];
+    this._still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var loop = () => { if (!this._alive) return; this._tick(); this._raf = requestAnimationFrame(loop); };
+    loop();
+  }
+  componentWillUnmount() { this._alive = false; if (this._raf) cancelAnimationFrame(this._raf); if (this._off) this._off(); }
+  _attach() {
+    if (!this._hero) {
+      var cv = this._heroEl || document.getElementById('mc-bin');
+      if (cv) { this._hero = mcMakeView(cv) || false; if (this._hero === false) { this.setState({ noGL: true }); } else { this._wire(this._hero); } }
+    }
+    if (!this._story) {
+      var sv = this._storyEl || document.getElementById('mc-story');
+      if (sv) { this._story = mcMakeView(sv) || false; if (this._story) this._story.yaw = 0.5; }
+    }
+  }
+  _wire(v) {
+    var cv = v.cv, drag = null;
+    var sense = (e) => {
+      if (!v.PV) return;
+      var r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, m = v.PV;
+      var pj = (x, y, z) => { var cx = m[0]*x + m[4]*y + m[8]*z + m[12], cy = m[1]*x + m[5]*y + m[9]*z + m[13], cw = m[3]*x + m[7]*y + m[11]*z + m[15]; return [(cx / cw * 0.5 + 0.5) * r.width, (0.5 - cy / cw * 0.5) * r.height]; };
+      var top = pj(0, 3.9 * 0.82 * this._sz[1], 0), bot = pj(0, 0, 0), hw = (bot[1] - top[1]) * 0.36 * this._sz[0] + 70;
+      if (Math.abs(mx - top[0]) < hw && my > top[1] - 140 && my < bot[1] + 20) v.nearUntil = performance.now() + 900;
+    };
+    var down = (e) => { drag = { x: e.clientX, sx: e.clientX, moved: false }; cv.style.cursor = 'grabbing'; try { cv.setPointerCapture(e.pointerId); } catch (er) {} };
+    var move = (e) => { sense(e); if (!drag) return; var dx = e.clientX - drag.x; drag.x = e.clientX; if (Math.abs(e.clientX - drag.sx) > 4) drag.moved = true; v.yaw += dx * 0.012; v.vel = dx * 0.012; };
+    var up = () => { if (drag && !drag.moved) v.nearUntil = performance.now() + 2500; drag = null; cv.style.cursor = 'grab'; };
+    var leave = () => { v.nearUntil = Math.min(v.nearUntil, performance.now() + 600); };
+    cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', leave);
+    this._off = function () { cv.removeEventListener('pointerdown', down); cv.removeEventListener('pointermove', move); cv.removeEventListener('pointerup', up); cv.removeEventListener('pointercancel', up); cv.removeEventListener('pointerleave', leave); };
+    v.dragging = function () { return !!drag; };
+  }
+  _tick() {
+    this._attach();
+    var now = performance.now(), t = (now - this._t0) / 1000, auto = (this.props.autoRotate ?? true) && !this._still;
+    var tc = mcRgb((MC_COLORS.find((c) => c.id === this.state.color) || MC_COLORS[0]).hex);
+    for (var i = 0; i < 3; i++) this._col[i] += (tc[i] - this._col[i]) * 0.08;
+    var tk = (MC_SIZES.find((s) => s.id === this.state.size) || MC_SIZES[1]).k;
+    this._sz[0] += (tk[0] - this._sz[0]) * 0.08; this._sz[1] += (tk[1] - this._sz[1]) * 0.08;
+    var size = [this._sz[0], this._sz[1]];
+    var hv = this._hero;
+    if (hv) {
+      if (!hv.dragging()) { hv.vel *= 0.94; hv.yaw += hv.vel + (auto ? 0.004 : 0); }
+      mcFrame(hv, { open: this.state.lid || now < hv.nearUntil, xray: this.state.xray, scene: this.state.scene, size: size, col: this._col, t: t });
+    }
+    var sv = this._story;
+    if (sv) {
+      var best = 0, bd = 1e9, mid = window.innerHeight / 2;
+      for (var k = 0; k < 4; k++) { var el = document.getElementById('mc-step-' + k); if (!el) continue; var r = el.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = k; } }
+      if (best !== this.state.step) this.setState({ step: best });
+      var st = MC_STEPS[this.state.step] || MC_STEPS[0];
+      var targetYaw = [0.35, 0.35, -0.5, 0.9][this.state.step];
+      sv.yaw += (targetYaw - sv.yaw) * 0.04;
+      var r2 = sv.cv.getBoundingClientRect();
+      if (r2.bottom > 0 && r2.top < window.innerHeight) mcFrame(sv, { open: !!st.lid, xray: !!st.xray, scene: this.state.scene, size: size, col: this._col, t: t, blink: this.state.step === 0 });
+    }
+  }
+  renderVals() {
+    if (!this._hr) this._hr = (el) => { if (el) this._heroEl = el; };
+    if (!this._sr) this._sr = (el) => { if (el) this._storyEl = el; };
+    var lang = this.state.lang, T = MC_T[lang] || MC_T.uz, accent = this.props.accent ?? '#D4FF3A';
+    var current = MC_COLORS.find((c) => c.id === this.state.color) || MC_COLORS[0];
+    var seg = (on) => on ? { bg: '#EDEDE8', fg: '#0B0C0A' } : { bg: 'transparent', fg: '#A3A39A' };
+    var setSize = (id) => () => this.setState({ size: id });
+    var steps = [0, 1, 2, 3].map((k) => ({ id: 'mc-step-' + k, n: String(k + 1), h: T['s' + (k + 1) + 'h'], p: T['s' + (k + 1) + 'p'], color: this.state.step === k ? '#EDEDE8' : '#5C5D56', pcolor: this.state.step === k ? '#A3A39A' : '#4A4B45' }));
+    return {
+      t: T, accent: accent,
+      heroRef: this._hr, storyRef: this._sr, noGL: !!this.state.noGL, binHex: current.hex,
+      colorName: T.body + ': ' + current[lang],
+      lidLabel: this.state.lid ? T.close : T.open,
+      toggleLid: () => this.setState({ lid: !this.state.lid }),
+      xrayLabel: this.state.xray ? T.xrayOff : T.xrayOn,
+      toggleXray: () => this.setState({ xray: !this.state.xray }),
+      xrayPressed: this.state.xray ? 'true' : 'false',
+      sceneLabel: this.state.scene ? T.sceneOff : T.sceneOn,
+      toggleScene: () => this.setState({ scene: !this.state.scene }),
+      uz: seg(lang === 'uz'), ru: seg(lang === 'ru'),
+      setUz: () => this.setState({ lang: 'uz' }), setRu: () => this.setState({ lang: 'ru' }),
+      uzPressed: lang === 'uz' ? 'true' : 'false', ruPressed: lang === 'ru' ? 'true' : 'false',
+      sizes: MC_SIZES.map((s) => { var on = s.id === this.state.size; return { label: s[lang], pick: setSize(s.id), pressed: on ? 'true' : 'false', bg: on ? '#EDEDE8' : 'transparent', fg: on ? '#0B0C0A' : '#A3A39A' }; }),
+      showS: () => { this.setState({ size: 'S' }); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      showM: () => { this.setState({ size: 'M' }); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      showL: () => { this.setState({ size: 'L' }); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      steps: steps,
+      swatches: MC_COLORS.map((c) => ({
+        label: c[lang], hex: c.hex,
+        pressed: c.id === this.state.color ? 'true' : 'false',
+        ring: c.id === this.state.color ? '#EDEDE8' : 'transparent',
+        pick: () => this.setState({ color: c.id })
+      }))
+    };
+  }
+}
+
+var MC_PROPS = {"accent": "#D4FF3A", "autoRotate": true};
+// Tiny runtime: renders the <template> with {{ }} holes, <sc-for>, <sc-if>, onClick, and patches the live DOM in place.
+(function () {
+  var RE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  function get(scope, path) {
+    if (path === 'true') return true; if (path === 'false') return false;
+    var parts = path.split('.'), v = scope;
+    for (var i = 0; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function interp(str, scope) {
+    var whole = str.match(/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/);
+    if (whole) return get(scope, whole[1]);
+    return str.replace(RE, function (_, p) { var v = get(scope, p); return v == null ? '' : String(v); });
+  }
+  function build(node, scope, out) {
+    if (node.nodeType === 3) { out.appendChild(document.createTextNode(node.data.indexOf('{{') < 0 ? node.data : interp(node.data, scope) + '')); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.tagName.toLowerCase();
+    if (tag === 'sc-for') {
+      var list = interp(node.getAttribute('list'), scope) || [], as = node.getAttribute('as') || 'item';
+      list.forEach(function (item, idx) { var sc = Object.create(scope); sc[as] = item; sc.index = idx; node.childNodes.forEach(function (c) { build(c, sc, out); }); });
+      return;
+    }
+    if (tag === 'sc-if') { if (interp(node.getAttribute('value'), scope)) node.childNodes.forEach(function (c) { build(c, scope, out); }); return; }
+    var el = document.createElementNS(node.namespaceURI, node.tagName.toLowerCase() === node.tagName ? node.tagName : tag);
+    for (var i = 0; i < node.attributes.length; i++) {
+      var a = node.attributes[i], n = a.name;
+      if (n === 'ref' || n.indexOf('hint-') === 0) continue;
+      if (n === 'onclick') { el._click = interp(a.value, scope); continue; }
+      var val = a.value.indexOf('{{') < 0 ? a.value : interp(a.value, scope);
+      if (val === false || val == null) continue;
+      el.setAttribute(n, String(val));
+    }
+    var kids = (node instanceof HTMLTemplateElement) ? node.content : node;
+    kids.childNodes.forEach(function (c) { build(c, scope, el); });
+    out.appendChild(el);
+  }
+  var KEEP = { open: 1, width: 1, height: 1 };
+  function morph(a, b) {
+    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.parentNode.replaceChild(b, a); return; }
+    if (a.nodeType === 3) { if (a.data !== b.data) a.data = b.data; return; }
+    if (a.nodeType !== 1) return;
+    for (var i = 0; i < b.attributes.length; i++) { var at = b.attributes[i]; if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value); }
+    for (var j = a.attributes.length - 1; j >= 0; j--) { var n = a.attributes[j].name; if (!b.hasAttribute(n) && !KEEP[n]) a.removeAttribute(n); }
+    a.onclick = b._click || null;
+    patchKids(a, b);
+  }
+  function patchKids(a, b) {
+    var ak = Array.prototype.slice.call(a.childNodes), bk = Array.prototype.slice.call(b.childNodes);
+    for (var i = 0; i < bk.length; i++) { if (i < ak.length) morph(ak[i], bk[i]); else { a.appendChild(bk[i]); hook(bk[i]); } }
+    for (var j = ak.length - 1; j >= bk.length; j--) a.removeChild(ak[j]);
+  }
+  function hook(el) { if (el.nodeType !== 1) return; el.onclick = el._click || null; el.querySelectorAll('*').forEach(function (c) { c.onclick = c._click || null; }); }
+
+  function start() {
+    var tpl = document.getElementById('tpl').content, app = document.getElementById('app');
+    var comp = new Component(MC_PROPS); comp.props = MC_PROPS;
+    var queued = false;
+    function paint() {
+      queued = false;
+      var wrap = document.createElement('div'), scope = comp.renderVals();
+      tpl.childNodes.forEach(function (c) { build(c, scope, wrap); });
+      if (!app.firstChild) { while (wrap.firstChild) app.appendChild(wrap.firstChild); hook(app); }
+      else patchKids(app, wrap);
+    }
+    comp._render = function () { if (!queued) { queued = true; Promise.resolve().then(paint); } };
+    paint();
+    document.documentElement.lang = comp.state.lang || 'uz';
+    var origSet = comp.setState; comp.setState = function (p) { origSet.call(comp, p); if (p.lang) document.documentElement.lang = p.lang; };
+    if (comp.componentDidMount) comp.componentDidMount();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "musrchelak",
+  "private": true,
+  "description": "Musr Chelak 3D landing sahifasi",
+  "scripts": {
+    "build": "python3 build.py",
+    "check": "node tools/render/site-check.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}
